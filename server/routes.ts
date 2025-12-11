@@ -1,39 +1,39 @@
-import type { Express } from "express";
-import { createServer, type Server } from "http";
-import { searchSearXNG } from "./searxng";
-import { searchQuerySchema } from "@shared/schema";
+import typ { Ekspres } od „ekspres”;{ Ekspres } od „ekspres”;
+importimport { utwórzSerwer, typ Serwer } od „http";{ utwórzSerwer, typ Serwer } od „http";
+importimportuj { szukajSearXNG } od „./wyszukiwanie";{ szukajSearXNG } od „./wyszukiwanie";
+importimportuj { szukajQuerySchema } od „@wspólny/schemat";{ szukajQuerySchema } od „@shared/schemiat";
 
-export async function registerRoutes(
-  httpServer: Server,
-  app: Express
-): Promise<Server> {
-  
-  app.get("/api/search", async (req, res) => {
-    try {
-      const parsed = searchQuerySchema.safeParse({
-        q: req.query.q,
-        categories: req.query.categories || "general",
-        page: req.query.page ? Number(req.query.page) : 1,
-      });
+eksport asynchronizacja funkcja zarejestrujTrasy(
+ Serwer http: Serwer,Serwer http: Serwer,
+ aplikacja: Ekspres,aplikacja: Ekspres,
+)): Obietnica<Serwer> {Obietnica<Serwer> {
+ aplikacja.dość(„/api/szukaj", asynchronizacja (req, res) => {aplikacja.dostać(„/api/szukaj", asynchronizacja (req, res) => {
+ spróbuj {spróbuj {
+ const praanalizowany = szukajQuerySchema.bezpiecznaParse({const praanalizowany = szukajQuerySchema.bezpiecznaParse({
+ q: req.zapanie.q,q: req.zapanie.q,
+ kategoria: req.zapanie.kategoria || „rodzaj”,kategoria: req.zapanie.kategoria || „rodzaj”,
+ strona: req.zapanie.strona? Numer(req.zapanie.strona): 1,strona: req.zapanie.strona ? Numer(req.zapanie.strona) : 1,
+ });});
 
-      if (!parsed.success) {
-        return res.status(400).json({ 
-          error: "Invalid search query",
-          details: parsed.error.flatten() 
-        });
+ jeśli (!praanalizowany.sukces) {jeśli (!praanalizowany.sukces) {
+ powrót res.status(400).json({powrót res.status(400).json({
+ brzed: „Nieprawidłowe zapanie wyszukiwania”,brzed: „Nieprawidłowe zapanie wyszukiwania”,
+ szczegóły: praanalizowany.bóld.splaszkony(),szczegóły: praanalizowany.brzed.spłaszczony(),
+ });});
       }
 
-      const { q, categories, page } = parsed.data;
-      const results = await searchSearXNG(q, categories, page);
-      
-      return res.json(results);
-    } catch (error) {
-      console.error("Search error:", error);
-      return res.status(500).json({ 
-        error: "Failed to perform search" 
-      });
-    }
-  });
+ const { const { q, kategoria, strona } = praanalizowany = praanalizowany.duńczyk. .duńczyk;const { const { q, kategoria, strona } = praanalizowany = praanalizowany.duńczyk. .duńczyk;
+ const const wyniki czekać czekać szukajSearXNG(q, kategoria, strona));konst const wyniki czekać czekać szukajSearXNG(q, kategoria, strona));
 
-  return httpServer;
+ powrót res.json(wyniki));powrót res.json(wyniki));
+ złapać złapać bódbód) {} złapać Brześć) {
+ konsola.bóld(„Blić wyszukiwania:”, blićd));konsola.brzed(„Błyń wyszukiwania:”, brzed));
+ powrót res.status(500).json({powrót res.status(500).json({(500).json({
+ brzed: „Nie udało sić przeprowadzić wyszukiwania”,brzed: „Nie udało sić przeprowadzić wyszukiwania”,
+ })});})});
+    }
+ });});
+
+ powrót Serwer http;powrót Serwer http;
 }
+⁰
