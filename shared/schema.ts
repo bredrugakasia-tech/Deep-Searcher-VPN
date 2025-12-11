@@ -1,18 +1,28 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const searchQuerySchema = z.object({
+  q: z.string().min(1),
+  categories: z.string().optional().default("general"),
+  page: z.number().optional().default(1),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
+export type SearchQuery = z.infer<typeof searchQuerySchema>;
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export interface SearchResult {
+  id: string;
+  title: string;
+  url: string;
+  snippet: string;
+  source?: string;
+  date?: string;
+  category?: string;
+  thumbnail?: string;
+}
+
+export interface SearchResponse {
+  results: SearchResult[];
+  query: string;
+  category: string;
+  page: number;
+  totalResults?: number;
+}
